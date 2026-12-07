@@ -76,6 +76,22 @@ jobs:
             Linux)   tar czf ../${{ matrix.asset }} SignReader ;;
           esac
 
+      - name: Test the installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          SIGNREADER_ZIP: ${{ github.workspace }}\${{ matrix.asset }}
+        run: |
+          ./install.ps1
+          $exe = "$env:LOCALAPPDATA\Programs\SignReader\SignReader.exe"
+          foreach ($f in $exe,
+                   "$([Environment]::GetFolderPath('Programs'))\Sign Reader.lnk",
+                   "$([Environment]::GetFolderPath('DesktopDirectory'))\Sign Reader.lnk") {
+            if (-not (Test-Path $f)) { throw "missing: $f" }
+          }
+          $p = Start-Process $exe -ArgumentList '--self-test' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "self-test failed: $($p.ExitCode)" }
+
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.asset }}

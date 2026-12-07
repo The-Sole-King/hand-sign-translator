@@ -4,7 +4,21 @@ A desktop program that reads **ASL fingerspelling** from your webcam and types i
 
 ## Get the app (double-click)
 
-Download the build for your computer from the repo's **Actions** tab (open the latest *Build app* run and scroll to **Artifacts**), or from [**Releases**](../../releases) once a version has been published:
+### Windows: one-command install
+
+Open **PowerShell** (press the Windows key, type `powershell`, press Enter), paste this line and press Enter:
+
+```powershell
+irm https://raw.githubusercontent.com/The-Sole-King/hand-sign-translator/main/install.ps1 | iex
+```
+
+It downloads the latest version, installs it for your user (no admin needed) and adds **Sign Reader** to the Start Menu and Desktop. Run the same line again to update. To uninstall, delete the two shortcuts and `%LOCALAPPDATA%\Programs\SignReader`.
+
+**Moving to a new computer?** Your trained signs, combos and saved faces are in `%USERPROFILE%\.sign_reader` (on Mac/Linux `~/.sign_reader`). Copy that folder to the same place on the new computer to keep them.
+
+### Manual download
+
+Download the build for your computer from [**Releases**](../../releases/latest) (or the newest *Build app* run under **Actions → Artifacts**):
 
 | OS | File | Open it |
 |---|---|---|
